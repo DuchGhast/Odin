@@ -485,38 +485,35 @@ to_le_uint :: proc "contextless" (i: uint) -> uint { when ODIN_ENDIAN == .Little
 // returns the minimum number of bits required to represent x
 @(require_results)
 len_u8 :: proc "contextless" (x: u8) -> int {
-	return len(x)
+	return (size_of(u8) * 8) - int(intrinsics.count_leading_zeros(x))
 }
 
 // returns the minimum number of bits required to represent x
 @(require_results)
 len_u16 :: proc "contextless" (x: u16) -> (n: int) {
-	return len(x)
+	return (size_of(u16) * 8) - int(intrinsics.count_leading_zeros(x))
 }
 
 // returns the minimum number of bits required to represent x
 @(require_results)
 len_u32 :: proc "contextless" (x: u32) -> (n: int) {
-	return len(x)
+	return (size_of(u32) * 8) - int(intrinsics.count_leading_zeros(x))
 }
 
 // returns the minimum number of bits required to represent x
 @(require_results)
 len_u64 :: proc "contextless" (x: u64) -> (n: int) {
-	return len(x)
+	return (size_of(u64) * 8) - int(intrinsics.count_leading_zeros(x))
 }
 
 // returns the minimum number of bits required to represent x
 @(require_results)
 len_uint :: proc "contextless" (x: uint) -> (n: int) {
-	return len(x)
+	return (size_of(uint) * 8) - int(intrinsics.count_leading_zeros(x))
 }
 
 // returns the minimum number of bits required to represent x
-@(require_results)
-len :: proc "contextless" (x: $T) -> int where intrinsics.type_is_integer(T) {
-	return (size_of(T) << 3) - int(intrinsics.count_leading_zeros(x))
-}
+len :: proc{len_u8, len_u16, len_u32, len_u64, len_uint}
 
 /*
 Add with carry
